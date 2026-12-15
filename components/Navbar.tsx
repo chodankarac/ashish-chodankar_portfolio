@@ -1,21 +1,38 @@
-import React from "react";
+const navLinks = [
+  { label: "Work", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
+];
 
 const Navbar = () => {
   return (
-    <header className="text-white border-b p-4 position-sticky">
-      <div className="flex justify-between items-center">
-        <span className="flex items-center justify-center gap-3 font-bold">
-          <span className="w-9 h-9 border-r-10 flex items-center justify-center font-bold border bg-[#7DD3FC]">
+    <header className="sticky top-0 z-50 border-b border-line bg-page/90 backdrop-blur-md">
+      <div className="mx-auto flex min-h-18 max-w-page items-center justify-between gap-4 px-8">
+        <a href="#" className="flex items-center gap-3 text-lg font-bold">
+          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-accent text-[15px] text-page">
             AC
           </span>
-        </span>
-        <div className="flex gap-2 items-center">
-          <div className="text-white">Work</div>
-          <div className="text-white">Skills</div>
-          <div className="text-white">Experience</div>
-          <div className="text-white">Education</div>
-          <button className="text-white border p-1">Contact</button>
-        </div>
+          Ashish Chodankar
+        </a>
+
+        <nav aria-label="Main" className="flex items-center gap-7 text-sm font-medium">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-muted transition-colors hover:text-fg"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className="rounded-[10px] border border-line-strong px-4.5 py-3 text-accent transition-colors hover:border-accent hover:bg-accent hover:text-page"
+          >
+            Contact
+          </a>
+        </nav>
       </div>
     </header>
   );

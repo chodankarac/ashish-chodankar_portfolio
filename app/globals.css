@@ -1,9 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0B0F17;
+/*
+  Design tokens. Each variable in @theme becomes Tailwind utilities:
+  --color-accent  -> bg-accent, text-accent, border-accent, bg-accent/20 ...
+  --container-page -> max-w-page
+*/
+@theme {
+  /* Backgrounds */
+  --color-page: #0b0f17; /* Main page and header background; also dark text on accent buttons */
+  --color-page-alt: #0e1420; /* Alternating sections (Skills, Education) to separate them visually */
+  --color-surface: #131a24; /* Cards: projects, skills, education, hero "At a glance" */
+
+  /* Borders */
+  --color-line: #1f2a37; /* Subtle dividers: header bottom, section tops, card outlines */
+  --color-line-strong: #2a3646; /* More visible borders: outline buttons, chips, timeline line */
+
+  /* Text */
+  --color-fg: #eaf0f7; /* Primary text: headings and body default */
+  --color-muted: #a3b1c2; /* Secondary text: paragraphs, nav links, dates and meta labels */
+  --color-chip: #cbd6e2; /* Text inside tech-stack chips/tags */
+
+  /* Brand and status */
+  --color-accent: #7dd3fc; /* Cyan brand colour: logo badge, primary buttons, highlights, eyebrows */
+  --color-success: #4ade80; /* Green "available" dot next to the location in the hero */
+
+  /* Layout: the design's content width is 1120px */
+  --container-page: 70rem;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--color-page);
+  color: var(--color-fg);
 }
